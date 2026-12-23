@@ -16,6 +16,15 @@ export default function App() {
 
   const projects = [
     {
+      title: "Fenix Member Portal",
+      category: "Internship project (LIA), Sep 2026 – Dec 2026",
+      description: "Built a member portal for a Swedish business network using a headless architecture, with WordPress as the data layer and REST API and a custom React (Vite) frontend consuming it. The UI and business logic were written from scratch without member-portal plugins.",
+      tags: ["React", "Vite", "WordPress", "ACF", "CPT UI", "REST API"],
+      link: "https://github.com/ikoech/fenix-portal",
+      linkLabel: "GitHub",
+      demoLink: ""
+    },
+    {
       title: "Barber Booking System",
       category: "Full-Stack Development",
       description: "Built a complete appointment scheduling platform with real-time availability, JWT authentication, and role-based access (customer, barber, admin). Deployed across frontend and backend with production-ready infrastructure.",
@@ -70,6 +79,19 @@ export default function App() {
 
   const experience = [
     {
+      role: "Full-Stack Developer Intern (LIA)",
+      company: "Affärsnätverket Fenix (internship arranged through Lexicon)",
+      location: "Sweden",
+      period: "11 Sep 2026 – 3 Dec 2026",
+      description: "Built a member portal for a Swedish business network using a headless architecture. WordPress is the data layer and REST API, and a custom React (Vite) frontend consumes it. The UI and business logic were written from scratch, with no member-portal plugins.",
+      highlights: [
+        "Modelled member profiles, events, \"seeking\" posts and TFA deals as custom post types and fields (ACF + CPT UI), exposed through the WordPress REST API",
+        "Built the React single-page frontend: TODO: I will fill in what actually works",
+        "Documented a reproducible local setup (LocalWP, SQL export, install steps)"
+      ],
+      stack: ["React", "Vite", "WordPress", "ACF", "CPT UI", "REST API", "LocalWP"]
+    },
+    {
       role: "Software Engineer",
       company: "Capgemini",
       period: "Jan 2021 – Dec 2025",
@@ -83,7 +105,30 @@ export default function App() {
     }
   ];
 
+  const education = [
+    {
+      program: "Full-Stack Developer .NET, Azure and AI",
+      institution: "Lexicon, Sweden",
+      period: "9 Mar 2026 – 3 Dec 2026",
+      type: "Advanced vocational program (120 days of studies + 60 days of internship)",
+      highlights: [
+        "C# and .NET (ASP.NET Core, MVC, Web API), REST services, authentication",
+        "React, TypeScript, HTML/CSS, Bootstrap, Tailwind CSS",
+        "SQL Server, Entity Framework Core, LINQ",
+        "Azure fundamentals (AZ-900 curriculum)",
+        "Python, data analysis, generative AI, RAG, Azure OpenAI, Semantic Kernel",
+        "Agile/Scrum, Git/GitHub, testing, code review, AI-assisted development"
+      ]
+    }
+  ];
+
   const testimonials = [
+    {
+      author: "Project Owner",
+      role: "Fenix membership portal",
+      text: "Irene did wonderful work on the Fenix Member Portal. It gives our network one central place for member profiles, events, seeking posts and TFA deals. The design is nice, and the portal is user-friendly and easy to use. Our members like it.",
+      isDraft: true
+    },
     {
       author: "Team Lead, Capgemini",
       role: "Direct Supervisor",
@@ -113,7 +158,7 @@ export default function App() {
             
             {/* Desktop Menu */}
             <div className="hidden md:flex space-x-8">
-              {['home', 'about', 'projects', 'skills', 'experience', 'contact'].map((item) => (
+              {['home', 'about', 'projects', 'skills', 'experience', 'education', 'contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
@@ -133,7 +178,7 @@ export default function App() {
           {/* Mobile Menu */}
           {isMenuOpen && (
             <div className="md:hidden pb-4 space-y-2">
-              {['home', 'about', 'projects', 'skills', 'experience', 'contact'].map((item) => (
+              {['home', 'about', 'projects', 'skills', 'experience', 'education', 'contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
@@ -251,9 +296,16 @@ export default function App() {
                       </span>
                     ))}
                   </div>
-                  <a href={project.link} className="inline-flex items-center gap-2 text-blue-400 hover:text-cyan-400 font-semibold mt-6 group-hover:gap-3 transition-all">
-                    View Project →
-                  </a>
+                  {project.link && (
+                    <a href={project.link} className="inline-flex items-center gap-2 text-blue-400 hover:text-cyan-400 font-semibold mt-6 group-hover:gap-3 transition-all">
+                      {project.linkLabel || "View Project →"}
+                    </a>
+                  )}
+                  {project.demoLink && (
+                    <a href={project.demoLink} className="inline-flex items-center gap-2 text-blue-400 hover:text-cyan-400 font-semibold mt-6 group-hover:gap-3 transition-all">
+                      Live Demo
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
@@ -294,7 +346,43 @@ export default function App() {
                 <h3 className="text-2xl font-bold text-white">{exp.role}</h3>
                 <p className="text-blue-400 font-semibold">{exp.company}</p>
                 <p className="text-slate-400 text-sm mb-3">{exp.period}</p>
+                {exp.location && <p className="text-slate-400 text-sm mb-3">{exp.location}</p>}
                 <p className="text-slate-300">{exp.description}</p>
+                {exp.highlights && (
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-300">
+                    {exp.highlights.map((highlight, i) => <li key={i}>{highlight}</li>)}
+                  </ul>
+                )}
+                {exp.stack && (
+                  <div className="flex flex-wrap gap-2 pt-4">
+                    {exp.stack.map((item, i) => (
+                      <span key={i} className="px-3 py-1 bg-slate-700 text-slate-300 text-sm rounded-full">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Education Section */}
+      <section id="education" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl font-bold text-white mb-12">Education</h2>
+          <div className="space-y-8">
+            {education.map((item, index) => (
+              <div key={index} className="border-l-2 border-blue-500 pl-8 relative">
+                <div className="absolute -left-4 top-0 w-6 h-6 bg-blue-500 rounded-full border-4 border-slate-900"></div>
+                <h3 className="text-2xl font-bold text-white">{item.program}</h3>
+                <p className="text-blue-400 font-semibold">{item.institution}</p>
+                <p className="text-slate-400 text-sm mb-3">{item.period}</p>
+                <p className="text-slate-300">{item.type}</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-300">
+                  {item.highlights.map((highlight, i) => <li key={i}>{highlight}</li>)}
+                </ul>
               </div>
             ))}
           </div>
@@ -311,7 +399,7 @@ export default function App() {
                 <p className="text-slate-300 italic">"{testimonial.text}"</p>
                 <div>
                   <p className="font-bold text-white">{testimonial.author}</p>
-                  <p className="text-blue-400 text-sm">{testimonial.role}</p>
+                  {testimonial.role && <p className="text-blue-400 text-sm">{testimonial.role}</p>}
                 </div>
               </div>
             ))}
